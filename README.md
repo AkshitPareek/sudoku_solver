@@ -53,6 +53,12 @@ Requires Google Test. Build and run:
 make test
 ```
 
+**46 unit tests** covering:
+- Edge cases: Empty puzzle, full puzzle, single empty cell
+- Invalid inputs: Invalid characters, invalid length, duplicates
+- Solving strategies: Naked singles, hidden singles, backtracking
+- I/O module: File loading, saving, format parsing
+
 ## Project Structure
 
 ```

@@ -1,5 +1,6 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude -g
+CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude -I/tmp/gtest_install/include -g
+GTEST_LIBS = -L/tmp/gtest_install/lib -lgtest -lgtest_main -pthread
 TARGET = sudoku_solver
 TEST_TARGET = sudoku_tests
 
@@ -12,7 +13,7 @@ $(TARGET): $(SOURCES)
 	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SOURCES)
 
 $(TEST_TARGET): $(TEST_SOURCES)
-	$(CXX) $(CXXFLAGS) -o $(TEST_TARGET) $(TEST_SOURCES) -lgtest -lgtest_main -pthread
+	$(CXX) $(CXXFLAGS) -o $(TEST_TARGET) $(TEST_SOURCES) $(GTEST_LIBS)
 
 test: $(TEST_TARGET)
 	./$(TEST_TARGET)
